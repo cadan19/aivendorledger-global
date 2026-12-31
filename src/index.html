@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Vendor Ledger — Independent Cryptographic Observatory for AI Vendor Legal Policies</title>
+  <link rel="canonical" href="https://aivendorledger.com/" />
+  <meta name="description" content="Independent, digest-only cryptographic observatory tracking daily SHA-256 digests, append-only hash chains, RFC 3161 timestamps, and redirect anomalies across major AI vendor legal documents." />
+  <meta name="robots" content="index,follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Vendor Ledger" />
+  <meta property="og:url" content="https://aivendorledger.com/" />
+  <meta property="og:title" content="AI Vendor Ledger — Independent Cryptographic Observatory for AI Vendor Legal Policies" />
+  <meta property="og:description" content="Digest-only cryptographic ledger tracking daily SHA-256 digests, append-only hash chains, RFC 3161 timestamps, Private Vault proofs, and redirect anomalies across major AI vendor legal policies." />
+  <meta property="og:image" content="https://aivendorledger.com/favicon.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Vendor Ledger — Cryptographic Policy Change Observatory" />
+  <meta name="twitter:description" content="Daily SHA-256 digests, append-only hash chains, RFC 3161 timestamps, JSON Evidence Packs, and embeddable SVG verification badges for AI vendor policies." />
+  <meta name="twitter:image" content="https://aivendorledger.com/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AI Vendor Ledger",
+    "url": "https://aivendorledger.com/",
+    "description": "Independent, digest-only cryptographic observatory tracking daily SHA-256 digests, append-only hash chains, RFC 3161 timestamps, and redirect anomalies across major AI vendor legal documents.",
+    "sameAs": [
+      "https://euailedger.com/",
+      "https://aivendorledger.org/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-bd: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --warn-bd: #fde68a;
+      --err-bg: #fef2f2;
+      --err-fg: #991b1b;
+      --err-bd: #fecaca;
+      --info-bg: #eff6ff;
+      --info-fg: #1e40af;
+      --info-bd: #bfdbfe;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top institutional banner */
+    .topbar {
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar strong { color: #f8fafc; font-weight: 600; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #0f172a;
+      color: #5eead4;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin: 0;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    nav a { color: var(--ink-muted); }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      max-width: 820px;
+    }
+    .hero p.lead {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 820px;
+      margin: 0 0 20px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .hero-meta code {
+      font-family: var(--mono);
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="search"], select, input[type="email"], input[type="text"], textarea {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    input[type="search"] { min-width: 240px; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #99f6e4;
+      border-color: var(--accent);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+
+    /* Ledger Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+      background: var(--bg);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .vendor-name { font-weight: 700; color: var(--ink); }
+    .scope-name { color: var(--ink-muted); font-size: 12.5px; }
+    .url-line {
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      margin: 1px 3px 2px 0;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-bd); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+    .pill-neutral { background: var(--surface-alt); color: var(--ink-muted); border-color: var(--border); }
+    .pill-vault { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .pill-tsa { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .mono-muted {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); color: #ffffff; }
+    .btn-accent-soft {
+      background: var(--accent-soft);
+      border-color: #5eead4;
+      color: var(--accent-dark);
+    }
+    .btn-accent-soft:hover { background: #ccfbf1; color: var(--accent-dark); }
+    .btn-copy {
+      font-size: 11.5px;
+      padding: 4px 9px;
+    }
+    .btn-copy.copied {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-fg);
+    }
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+      min-width: 158px;
+    }
+    .actions-col .btn { justify-content: center; }
+
+    /* Vault callout strip */
+    .vault-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 13px 16px;
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .vault-banner strong { color: var(--ink); }
+
+    /* Audit tools / preview studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .badge-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .preview-toolbar label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Notable observations timeline */
+    .obs-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .obs-item {
+      border-left: 3px solid var(--accent);
+      padding: 2px 0 2px 12px;
+    }
+    .obs-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .obs-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .obs-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Sections */
+    section.block {
+      margin: 44px 0;
+    }
+    section.block h2 {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    section.block p.section-intro {
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      max-width: 780px;
+      font-size: 14.5px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 15.5px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .card ul { padding-left: 18px; margin: 8px 0 0; }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    /* Digest & Feedback two-column */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .form-row label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .form-msg {
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      display: none;
+    }
+    .form-msg.ok { display: block; background: var(--ok-bg); color: var(--ok-fg); border: 1px solid var(--ok-bd); }
+    .form-msg.err { display: block; background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err-bd); }
+
+    /* Legal framework */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid #0f172a;
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .legal-card h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .legal-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Modal */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0;
+      max-width: 720px;
+      width: calc(100% - 32px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-body { padding: 20px; font-size: 13.5px; }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 6px 12px;
+      margin: 0 0 14px;
+      font-size: 12.5px;
+    }
+    .kv-list dt { color: var(--ink-subtle); font-weight: 600; }
+    .kv-list dd { margin: 0; word-break: break-all; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 48px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .kv-list { grid-template-columns: 1fr; }
+      input[type="search"] { min-width: 100%; }
+    }
+    .suite-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .suite-link:hover { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent-dark); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>DIGEST-ONLY OBSERVATORY</strong> · Zero copyrighted policy text published · Append-only SHA-256 chains &amp; RFC 3161 timestamps</span>
+      <span>Zero cookies · Zero tracking · Independent &amp; non-affiliated</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" id="brandMark">AVL</div>
+        <div>
+          <p class="brand-title" id="brandTitle">AI Vendor Ledger</p>
+          <p class="brand-sub" id="brandSub">Cryptographic Policy Change Observatory</p>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#ledger">Live Ledger</a>
+        <a href="#audit-tools">Evidence &amp; Badges</a>
+        <a href="#observations">Observations</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#alerts">Change Digest</a>
+        <a href="#legal">Legal &amp; Privacy</a>
+        <a href="https://aivendorledger.org" target="_blank" rel="noopener">Suite Hub</a>
+        <a class="suite-link" href="https://euailedger.com" target="_blank" rel="noopener">EU Edition &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow" id="heroEyebrow">Independent Audit Reference · Automated Daily Attestations</div>
+      <h1 id="heroHeading">Verifiable Change History for AI Vendor Terms, Privacy Policies &amp; DPAs</h1>
+      <p class="lead" id="heroLead">
+        Daily automated observations of public AI vendor legal documents. Every observation records normalized SHA-256 digests, HTTP status and redirect chains, append-only cryptographic row links, RFC 3161 trusted timestamps, and private archive status — strictly digest-only for legal, compliance, and third-party risk teams.
+      </p>
+      <div class="hero-meta">
+        <span>Last feed sync: <code id="metaGenerated">Loading…</code></span>
+        <span>Public JSON API: <a id="metaFeedLink" href="https://aivendorledger.com/api/v1/latest.json" target="_blank" rel="noopener">/api/v1/latest.json</a></span>
+        <span>Observation cadence: <code>Daily 06:00 UTC</code></span>
+        <span>European edition: <a href="https://euailedger.com" target="_blank" rel="noopener">euailedger.com</a></span>
+        <span>Suite hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a></span>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Ledger summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Monitored Sources</div>
+        <div class="kpi-val" id="kpiTotal">—</div>
+        <div class="kpi-sub">Active vendor legal URLs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Verified (HTTP 200)</div>
+        <div class="kpi-val" id="kpiVerified">—</div>
+        <div class="kpi-sub" id="kpiBlockedSub">WAF / error tracked transparently</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Private Vault Backed</div>
+        <div class="kpi-val" id="kpiVault">—</div>
+        <div class="kpi-sub">Strict private raw archive (NDA-only)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">RFC 3161 Timestamped</div>
+        <div class="kpi-val" id="kpiTsa">—</div>
+        <div class="kpi-sub">Independent TSA signed proofs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Changes &amp; Anomalies</div>
+        <div class="kpi-val" id="kpiAnomalies">—</div>
+        <div class="kpi-sub" id="kpiChangedSub">Hash, redirect &amp; status signals</div>
+      </div>
+    </section>
+
+    <div class="vault-banner" role="note" aria-label="Private Evidence Vault status explanation">
+      <div>
+        <strong>Private Evidence Vault (Strictly Private · NDA-Only):</strong> Every verified HTTP 200 observation archives the untouched raw HTML or PDF artifact in an access-restricted, content-addressed vault keyed by raw SHA-256. The public ledger exposes only cryptographic digests and a <code>has_vault_copy</code> status flag — never raw policy text or storage paths.
+      </div>
+      <a class="btn btn-accent-soft" href="#audit-tools">Evidence Packs &amp; Badges &darr;</a>
+    </div>
+
+    <section id="ledger" aria-label="Live Attestation Ledger">
+      <div class="controls">
+        <div class="control-group">
+          <input type="search" id="searchInput" placeholder="Filter by vendor, scope, canonical key, or hash…" aria-label="Filter ledger" />
+          <select id="classFilter" aria-label="Filter by document class">
+            <option value="">All document classes</option>
+            <option value="tos">Terms of Service</option>
+            <option value="privacy_policy">Privacy Policy</option>
+            <option value="dpa">Data Processing Addendum (DPA)</option>
+            <option value="api_terms">API / Commercial Terms</option>
+            <option value="subprocessors">Subprocessors</option>
+            <option value="ai_act_notice">AI Act Notice</option>
+            <option value="model_card">Model Card</option>
+            <option value="training_summary">Training Data Summary</option>
+          </select>
+          <select id="outcomeFilter" aria-label="Filter by status">
+            <option value="">All outcomes</option>
+            <option value="verified">Verified (HTTP 200)</option>
+            <option value="blocked_waf">WAF Blocked (403/429)</option>
+            <option value="http_error">HTTP Error</option>
+            <option value="network_error">Network Error</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="toggle-pill">
+            <input type="checkbox" id="anomalyOnly" />
+            Changes / Anomalies only
+          </label>
+          <span class="mono-muted" id="rowCountLabel">—</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor &amp; Document</th>
+              <th>Status &amp; Signals</th>
+              <th>SHA-256 &amp; Chain Proof</th>
+              <th>Vault &amp; RFC 3161</th>
+              <th>Observed / Last Change (UTC)</th>
+              <th>Evidence &amp; Badges</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody">
+            <tr>
+              <td colspan="6" style="text-align:center;padding:32px;color:#64748b;">Loading latest cryptographic attestations…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="audit-tools" class="block">
+      <h2>Evidence Packs &amp; Verification Badges for TPRM, Compliance &amp; Legal Teams</h2>
+      <p class="section-intro">
+        Built to plug directly into third-party risk management (TPRM) reviews, vendor onboarding checklists, SOC 2 / ISO 27001 audit workpapers, and GRC platforms — giving your team durable, machine-readable proof of vendor policy state without scraping or storing third-party copyrighted text.
+      </p>
+
+      <div class="preview-toolbar">
+        <label for="previewSourceSelect">Live Preview Source:</label>
+        <select id="previewSourceSelect" aria-label="Select source for live badge and evidence pack preview">
+          <option value="xai:tos">Loading sources…</option>
+        </select>
+        <a id="previewOpenEvidence" class="btn btn-primary" href="https://aivendorledger.com/api/v1/evidence.json?key=xai:tos" target="_blank" rel="noopener">Open Live JSON Evidence Pack</a>
+        <button type="button" class="btn btn-copy" id="previewCopyUrl">Copy Evidence Pack URL</button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="card">
+          <h3>Embeddable SVG Verification Badges</h3>
+          <p style="margin-top:0;">
+            Embed a live, zero-cookie verification badge in internal procurement wikis, vendor risk registers, Trust Centers, or GitHub repositories. Each badge dynamically reflects the latest daily HTTP outcome, truncated SHA-256 digest, and RFC 3161 timestamp proof.
+          </p>
+          <ul>
+            <li><strong>Zero tracking:</strong> served as static SVG with zero cookies or client scripts.</li>
+            <li><strong>Always current:</strong> updates automatically after every 06:00 UTC attestation run.</li>
+            <li><strong>Audit-linked:</strong> wrap the badge in the Evidence Pack URL for one-click auditor verification.</li>
+          </ul>
+          <div class="badge-stage">
+            <img id="previewBadgeImg" src="https://aivendorledger.com/api/v1/badge.svg?key=xai:tos" alt="Live AI Vendor Ledger SVG verification badge preview" style="height:24px;max-width:100%;" />
+            <span class="mono-muted" id="previewBadgeKey">key=xai:tos</span>
+          </div>
+          <div class="code-head">
+            <span>HTML Embed Code</span>
+            <button type="button" class="btn btn-copy" id="previewCopyHtml">Copy HTML</button>
+          </div>
+          <div class="code-box" id="previewHtmlBox">Loading…</div>
+          <div class="code-head">
+            <span>Markdown Embed (GitHub / Notion / Docs)</span>
+            <button type="button" class="btn btn-copy" id="previewCopyMd">Copy Markdown</button>
+          </div>
+          <div class="code-box" id="previewMdBox">Loading…</div>
+        </div>
+
+        <div class="card">
+          <h3>Machine-Readable JSON Evidence Packs</h3>
+          <p style="margin-top:0;">
+            Every monitored document exposes a permanent, digest-only JSON audit bundle suitable for GRC ingestion, legal-hold memos, and periodic vendor reassessments.
+          </p>
+          <ul>
+            <li><strong>Tamper-evident chain:</strong> full <code>prev_hash &rarr; row_hash</code> history with chain continuity verification.</li>
+            <li><strong>Independent time proof:</strong> RFC 3161 TSA provider, signed serial number, UTC generation time, and OpenSSL offline verification command.</li>
+            <li><strong>Signal transparency:</strong> complete redirect-chain hops, status transitions, anomaly flags, and boolean <code>has_vault_copy</code> status.</li>
+          </ul>
+          <div class="code-head">
+            <span>CLI / GRC Pull Command</span>
+            <button type="button" class="btn btn-copy" id="previewCopyCurl">Copy curl</button>
+          </div>
+          <div class="code-box" id="previewCurlBox">Loading…</div>
+          <div class="code-head">
+            <span>Digest-Only Evidence Pack Schema (Excerpt)</span>
+            <span class="pill pill-vault">Zero Raw Policy Text</span>
+          </div>
+          <div class="code-box" id="previewJsonSample">{
+  "schema_version": "1.0",
+  "site_code": "avl",
+  "canonical_key": "xai:tos",
+  "digest_only": true,
+  "chain_continuity_verified": true,
+  "latest": {
+    "http_status": 200,
+    "sha256": "1bf64193...",
+    "row_hash": "...",
+    "has_vault_copy": true,
+    "tsa_verified": true,
+    "tsa_provider": "freetsa",
+    "redirect_chain": [{ "status": 308, "from": "...", "to": "..." }]
+  },
+  "offline_verification": {
+    "openssl_command": "openssl ts -verify -digest &lt;row_hash&gt; -in response.tsr -CAfile cacert.pem"
+  }
+}</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="observations" class="block">
+      <h2>Notable Observations &amp; Ledger Changelog</h2>
+      <p class="section-intro">
+        Factual log of notable policy observations, domain/redirect shifts, and cryptographic infrastructure milestones recorded by the observatory.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <h3>Curated Milestones &amp; Observations</h3>
+          <ul class="obs-list" id="notableObsList"></ul>
+        </div>
+        <div class="card">
+          <h3>Latest Detected Policy Changes (Live Feed)</h3>
+          <p style="margin-top:0;">Automatically populated from the most recent verified hash changes and redirect anomalies in the ledger.</p>
+          <ul class="obs-list" id="liveChangesList">
+            <li class="obs-item"><p class="obs-desc">Loading recent verified changes…</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="block">
+      <h2>Methodology &amp; Cryptographic Verification</h2>
+      <p class="section-intro">
+        Designed for legal, third-party risk (TPRM), and compliance teams who require an independent, tamper-evident timeline of when public AI vendor terms changed — without redistributing copyrighted legal texts.
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>1. Deterministic Hashing &amp; Redirect Logging</h3>
+          <p>
+            Each active URL is fetched daily via an automated pipeline that explicitly records up to 5 HTTP redirect hops (<code>redirect_chain</code>, <code>final_url</code>), response status, and byte size. HTML documents undergo deterministic tag/script/whitespace normalization prior to SHA-256 hashing; binary PDFs are hashed directly on untouched bytes.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Append-Only Tamper-Evident Hash Chain</h3>
+          <p>
+            Database triggers enforce strict append-only immutability (<code>UPDATE</code> and <code>DELETE</code> are blocked at the database layer). Every observation links cryptographically to the previous observation of the same source via <code>prev_hash &rarr; row_hash</code>, preventing silent retroactive alteration.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Independent RFC 3161 Timestamping</h3>
+          <p>
+            Newly recorded chain hashes (<code>row_hash</code>) are submitted as standard ASN.1 DER RFC 3161 <code>TimeStampReq</code> queries to an independent Time Stamping Authority (FreeTSA primary, DigiCert fallback). Signed DER <code>TimeStampResp</code> tokens are archived append-only and can be verified offline with OpenSSL.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Strictly Private Evidence Vault (NDA-Only)</h3>
+          <p>
+            On verified HTTP 200 fetches, the exact raw HTML or PDF artifact is archived in a strictly private, non-public storage bucket keyed by its raw SHA-256 digest. Public endpoints expose only a boolean <code>has_vault_copy</code> indicator — never storage paths or document contents. Qualified buyers or auditors may inspect hash-to-artifact matches solely under NDA.
+          </p>
+        </div>
+        <div class="card">
+          <h3>5. Automated Anomaly Detection</h3>
+          <p>
+            Each run automatically compares the new observation against historical baselines to flag content hash changes, HTTP status degradation/recovery, redirect-chain shifts, empty responses, and abnormal size swings (&ge;30% drop or &ge;50% spike).
+          </p>
+        </div>
+        <div class="card">
+          <h3>6. Machine-Readable Evidence Packs &amp; Badges</h3>
+          <p>
+            Every tracked source exposes a permanent digest-only JSON Evidence Pack (<code>/api/v1/evidence.json?key=&lt;canonical_key&gt;</code>) and a live SVG verification badge (<code>/api/v1/badge.svg?key=&lt;canonical_key&gt;</code>) for direct citation inside GRC platforms, TPRM assessments, and vendor trust pages.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="alerts" class="block">
+      <h2>Autonomous Digest &amp; Source Submissions</h2>
+      <p class="section-intro">
+        Receive a plain, digest-only weekly summary of detected hash changes and anomalies, or suggest a public AI vendor policy URL for inclusion.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <h3>Weekly Change Digest (Strict Double Opt-In)</h3>
+          <p style="margin-top:0;">
+            Sent every Monday at 07:00 UTC when confirmed. Digest-only links and hashes, zero marketing, zero tracking pixels, and one-click permanent GDPR/AVG deletion in every email. Corporate or institutional email domains are encouraged.
+          </p>
+          <form id="subscribeForm">
+            <div class="form-row">
+              <label for="subEmail">Work or compliance email</label>
+              <input type="email" id="subEmail" required placeholder="compliance@company.com" autocomplete="email" />
+            </div>
+            <div class="form-row">
+              <label for="subCadence">Notification cadence</label>
+              <select id="subCadence">
+                <option value="weekly">Weekly digest (Mondays 07:00 UTC)</option>
+                <option value="change_alert">Change alert priority</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="subBtn">Request Opt-In Confirmation</button>
+            <div id="subMsg" class="form-msg" role="status"></div>
+          </form>
+        </div>
+
+        <div class="card" id="feedback">
+          <h3>Submit a Public Source or Correction</h3>
+          <p style="margin-top:0;">
+            Missing a vendor Terms of Service, DPA, Privacy Policy, or Subprocessors page? Share the public URL below. Submissions are reviewed for public accessibility only.
+          </p>
+          <form id="feedbackForm">
+            <div class="form-row">
+              <label for="fbTopic">Topic</label>
+              <select id="fbTopic">
+                <option value="New Source Suggestion">New Source Suggestion</option>
+                <option value="URL / Redirect Correction">URL / Redirect Correction</option>
+                <option value="Methodology / Audit Inquiry">Methodology / Audit Inquiry</option>
+                <option value="Takedown / Legal Notice">Takedown / Legal Notice</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="fbEmail">Reply email (optional)</label>
+              <input type="email" id="fbEmail" placeholder="optional@organization.com" />
+            </div>
+            <div class="form-row">
+              <label for="fbMessage">Details / Public URL</label>
+              <textarea id="fbMessage" rows="3" required placeholder="Vendor name, document class (ToS / Privacy / DPA), and public URL…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="fbBtn">Send Submission</button>
+            <div id="fbMsg" class="form-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="legal" class="block">
+      <h2>Legal Boundaries, Disclaimers &amp; Zero-Tracking Privacy</h2>
+      <p class="section-intro">
+        This observatory operates under strict factual, copyright-safe, and privacy-by-design boundaries.
+      </p>
+      <div class="legal-grid">
+        <div class="legal-card">
+          <h3>1. Independent Observatory · No Affiliation</h3>
+          <p>
+            This ledger is operated independently as an automated technical observatory. It is not affiliated with, endorsed by, sponsored by, or acting on behalf of any AI vendor, cloud provider, or regulatory authority listed herein. All company names and trademarks belong solely to their respective owners and are used strictly for factual identification.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>2. Digest-Only Publication &amp; Copyright Boundary</h3>
+          <p>
+            No full or partial copyrighted vendor legal texts are published, mirrored, or redistributed on this site or through any public API or evidence pack. Public outputs consist exclusively of factual technical observations: cryptographic hashes (SHA-256), HTTP status codes, redirect paths, byte lengths, timestamps, and change indicators.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>3. Public-Only Observation</h3>
+          <p>
+            Automated checks access only publicly reachable URLs over standard HTTP GET requests without authentication bypass, credential stuffing, CAPTCHA circumvention, or technical evasion. When a vendor endpoint returns HTTP 403/429 (WAF or rate limit), the status is transparently recorded as <code>blocked_waf</code> with a null content hash.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>4. No Legal Advice &amp; No Certification</h3>
+          <p>
+            All data, hashes, anomaly flags, badges, and JSON Evidence Packs are provided &ldquo;as is&rdquo; for informational and technical audit-reference purposes only. Nothing on this site constitutes legal advice, regulatory interpretation, compliance certification, or a guarantee of vendor trustworthiness. Consult qualified legal counsel before relying on any vendor terms.
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>5. Zero-Tracking Privacy &amp; GDPR / AVG Notice</h3>
+          <p>
+            This site sets zero cookies, uses zero third-party analytics or ad scripts, and never stores visitor IP addresses, browser fingerprints, or user-agent strings. An optional, minimal first-party event beacon records only aggregate non-PII counts (page path stripped of query strings and host-only referrer domain). Email addresses submitted for the opt-in weekly digest are stored solely for delivery and permanently deleted on one-click unsubscribe (GDPR Art. 6(1)(a) &amp; Art. 17).
+          </p>
+        </div>
+        <div class="legal-card">
+          <h3>6. Strictly Private Evidence Archive (NDA-Only)</h3>
+          <p>
+            Where raw HTTP 200 artifacts are retained for internal cryptographic integrity verification, they reside in an access-restricted private archive that is never indexed, searchable, or downloadable by the public. Verification access to archived artifacts is restricted exclusively to qualified due-diligence reviews conducted under a signed non-disclosure agreement (NDA).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        &copy; <span id="copyrightYear">2026</span> <strong id="footerBrand">AI Vendor Ledger</strong> (<code>aivendorledger.com</code>) · Independent Cryptographic Policy Observatory · Digest-Only · Zero Tracking
+      </div>
+      <div>
+        European Edition: <a href="https://euailedger.com" target="_blank" rel="noopener">euailedger.com</a> ·
+        Suite Hub: <a href="https://aivendorledger.org" target="_blank" rel="noopener">aivendorledger.org</a> ·
+        Public Feed: <a href="https://aivendorledger.com/api/v1/latest.json" target="_blank" rel="noopener">JSON</a> ·
+        Contact: <a href="#feedback">Submission &amp; Takedown Form</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Verification & Badge Modal -->
+  <dialog id="detailModal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Attestation Details</h3>
+      <button type="button" class="btn" id="modalClose">Close</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // SINGLE-OBJECT MULTI-SITE CONFIGURATION
+    // To launch euailedger.org later, copy this file and change ONLY this block.
+    // =========================================================================
+    const LEDGER_CONFIG = {
+      siteCode: 'avl',
+      brandMark: 'AVL',
+      brandName: 'AI Vendor Ledger',
+      brandSub: 'Cryptographic Policy Change Observatory',
+      siteOrigin: 'https://aivendorledger.com',
+      apiBase: 'https://aivendorledger.com/api/v1',
+      feedEndpoint: 'https://aivendorledger.com/api/v1/latest.json',
+      evidenceEndpoint: 'https://aivendorledger.com/api/v1/evidence.json',
+      badgeEndpoint: 'https://aivendorledger.com/api/v1/badge.svg',
+      beaconEndpoint: 'https://aivendorledger.com/api/v1/event',
+      subscribeEndpoint: 'https://aivendorledger.com/api/v1/subscribe',
+      feedbackEndpoint: 'https://aivendorledger.com/api/v1/feedback',
+      enablePrivacyBeacon: true
+    };
+
+    // =========================================================================
+    // CURATED NOTABLE OBSERVATIONS & CHANGELOG (Edit this array to add entries)
+    // =========================================================================
+    const NOTABLE_OBSERVATIONS = [
+      {
+        date: '2026-12-29',
+        tag: 'Infrastructure',
+        title: 'Private Evidence Vault & RFC 3161 TSA Stamping Activated',
+        detail: 'All verified HTTP 200 observations now archive raw HTML/PDF artifacts in a strictly private SHA-256 vault (NDA-only) alongside independent RFC 3161 FreeTSA/DigiCert timestamps and an autonomous 06:25 UTC health & chain-integrity monitor.'
+      },
+      {
+        date: '2026-12-29',
+        tag: 'Redirect Signal',
+        title: 'xAI Terms of Service — Permanent 308 Domain Redirect Observed',
+        detail: 'Observed HTTP 308 redirect chain from x.ai/legal/terms-of-service to spacexsi.com/legal/terms-of-service; full redirect hop metadata and normalized digest recorded in the append-only chain.'
+      },
+      {
+        date: '2026-12-26',
+        tag: 'Baseline',
+        title: 'Initial Multi-Vendor Cryptographic Baseline Established',
+        detail: 'Launched daily automated digest-only tracking across 35 primary AI vendor legal URLs (Terms of Service, Privacy Policies, DPAs, and API Terms) with database-enforced append-only row hashing.'
+      }
+    ];
+
+    const DOC_CLASS_LABELS = {
+      tos: 'Terms of Service',
+      privacy_policy: 'Privacy Policy',
+      dpa: 'DPA',
+      api_terms: 'API Terms',
+      subprocessors: 'Subprocessors',
+      acceptable_use: 'Acceptable Use',
+      security_policy: 'Security Policy',
+      ai_act_notice: 'AI Act Notice',
+      model_card: 'Model Card',
+      training_summary: 'Training Summary',
+      transparency_report: 'Transparency Report',
+      regulatory_guidance: 'Regulatory Guidance',
+      other: 'Legal Document'
+    };
+
+    let allRows = [];
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtUtc(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19);
+      return d.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+    }
+
+    function fmtBytes(n) {
+      if (n === null || n === undefined) return '—';
+      if (n < 1024) return n + ' B';
+      return (n / 1024).toFixed(1) + ' KB';
+    }
+
+    function outcomeBadge(row) {
+      if (row.fetch_outcome === 'verified') {
+        return '<span class="pill pill-ok">HTTP ' + esc(row.http_status) + ' Verified</span>';
+      }
+      if (row.fetch_outcome === 'blocked_waf') {
+        return '<span class="pill pill-warn">HTTP ' + esc(row.http_status) + ' WAF Blocked</span>';
+      }
+      if (row.fetch_outcome === 'network_error') {
+        return '<span class="pill pill-err">Network Error</span>';
+      }
+      return '<span class="pill pill-err">HTTP ' + esc(row.http_status) + ' Error</span>';
+    }
+
+    function renderSignalPills(row) {
+      const pills = [outcomeBadge(row)];
+      if (row.changed) {
+        pills.push('<span class="pill pill-info">Hash Changed</span>');
+      }
+      if (Array.isArray(row.anomaly_flags)) {
+        for (const f of row.anomaly_flags) {
+          if (f === 'content_changed') continue;
+          const cls = (f === 'status_degraded' || f === 'large_size_drop' || f === 'empty_body') ? 'pill-err' : 'pill-warn';
+          pills.push('<span class="pill ' + cls + '">' + esc(f.replace(/_/g, ' ')) + '</span>');
+        }
+      }
+      if (Array.isArray(row.redirect_chain) && row.redirect_chain.length > 0) {
+        pills.push('<span class="pill pill-neutral">' + row.redirect_chain.length + ' redirect' + (row.redirect_chain.length > 1 ? 's' : '') + '</span>');
+      }
+      if (row.content_length_delta_pct !== null && row.content_length_delta_pct !== undefined && row.content_length_delta_pct !== 0) {
+        const sign = row.content_length_delta_pct > 0 ? '+' : '';
+        pills.push('<span class="pill pill-neutral">&Delta; ' + sign + Number(row.content_length_delta_pct).toFixed(1) + '%</span>');
+      }
+      return pills.join('');
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function getEvidenceUrl(key) {
+      return LEDGER_CONFIG.evidenceEndpoint + '?key=' + encodeURIComponent(key);
+    }
+
+    function getBadgeUrl(key) {
+      return LEDGER_CONFIG.badgeEndpoint + '?key=' + encodeURIComponent(key);
+    }
+
+    function getBadgeHtml(key, vendorLabel) {
+      const badgeUrl = getBadgeUrl(key);
+      const evidenceUrl = getEvidenceUrl(key);
+      return '<a href="' + evidenceUrl + '" target="_blank" rel="noopener"><img src="' + badgeUrl + '" alt="' + LEDGER_CONFIG.brandName + ' verification badge for ' + (vendorLabel || key) + '" /></a>';
+    }
+
+    function getBadgeMd(key, vendorLabel) {
+      return '[![Verified on ' + LEDGER_CONFIG.brandName + ' — ' + (vendorLabel || key) + '](' + getBadgeUrl(key) + ')](' + getEvidenceUrl(key) + ')';
+    }
+
+    function renderAuditPreview(key) {
+      const r = allRows.find((x) => x.canonical_key === key) || allRows[0];
+      const activeKey = r ? r.canonical_key : (key || 'xai:tos');
+      const vendorLabel = r ? (r.vendor + ' ' + r.scope) : activeKey;
+      const evidenceUrl = getEvidenceUrl(activeKey);
+      const badgeUrl = getBadgeUrl(activeKey);
+      const htmlCode = getBadgeHtml(activeKey, vendorLabel);
+      const mdCode = getBadgeMd(activeKey, vendorLabel);
+      const curlCmd = 'curl -s "' + evidenceUrl + '" | jq .';
+
+      document.getElementById('previewOpenEvidence').href = evidenceUrl;
+      document.getElementById('previewBadgeImg').src = badgeUrl;
+      document.getElementById('previewBadgeKey').textContent = 'key=' + activeKey + ' · site=' + LEDGER_CONFIG.siteCode;
+      document.getElementById('previewHtmlBox').textContent = htmlCode;
+      document.getElementById('previewMdBox').textContent = mdCode;
+      document.getElementById('previewCurlBox').textContent = curlCmd;
+
+      if (r) {
+        const sampleObj = {
+          schema_version: '1.0',
+          site_code: LEDGER_CONFIG.siteCode,
+          canonical_key: r.canonical_key,
+          digest_only: true,
+          chain_continuity_verified: true,
+          latest: {
+            snapshot_ref: r.snapshot_ref,
+            http_status: r.http_status,
+            fetch_outcome: r.fetch_outcome,
+            sha256: r.sha256 ? (r.sha256.slice(0, 16) + '...') : null,
+            row_hash: r.row_hash ? (r.row_hash.slice(0, 16) + '...') : null,
+            has_vault_copy: Boolean(r.has_vault_copy),
+            tsa_verified: Boolean(r.tsa_verified),
+            tsa_provider: r.tsa_provider || null,
+            redirect_hops: Array.isArray(r.redirect_chain) ? r.redirect_chain.length : 0
+          },
+          offline_verification: {
+            openssl_command: 'openssl ts -verify -digest ' + (r.row_hash || '<row_hash>') + ' -in response.tsr -CAfile cacert.pem'
+          }
+        };
+        document.getElementById('previewJsonSample').textContent = JSON.stringify(sampleObj, null, 2);
+      }
+
+      document.getElementById('previewCopyUrl').onclick = function () { copyText(evidenceUrl, this); };
+      document.getElementById('previewCopyHtml').onclick = function () { copyText(htmlCode, this); };
+      document.getElementById('previewCopyMd').onclick = function () { copyText(mdCode, this); };
+      document.getElementById('previewCopyCurl').onclick = function () { copyText(curlCmd, this); };
+    }
+
+    function renderNotableObservations() {
+      const list = document.getElementById('notableObsList');
+      list.innerHTML = NOTABLE_OBSERVATIONS.map((o) =>
+        '<li class="obs-item">' +
+          '<div class="obs-meta">' +
+            '<span class="mono-muted">' + esc(o.date) + '</span>' +
+            '<span class="pill pill-info">' + esc(o.tag) + '</span>' +
+          '</div>' +
+          '<div class="obs-title">' + esc(o.title) + '</div>' +
+          '<p class="obs-desc">' + esc(o.detail) + '</p>' +
+        '</li>'
+      ).join('');
+    }
+
+    function renderLiveChanges() {
+      const list = document.getElementById('liveChangesList');
+      const changed = allRows
+        .filter((r) => r.changed || r.has_anomaly || r.last_verified_change_utc)
+        .sort((a, b) => String(b.last_verified_change_utc || b.observed_utc || '').localeCompare(String(a.last_verified_change_utc || a.observed_utc || '')))
+        .slice(0, 6);
+
+      if (!changed.length) {
+        list.innerHTML = '<li class="obs-item"><p class="obs-desc">No policy hash changes detected yet in the current window.</p></li>';
+        return;
+      }
+
+      list.innerHTML = changed.map((r) => {
+        const docLabel = DOC_CLASS_LABELS[r.doc_class] || r.doc_class || 'Document';
+        const ts = fmtUtc(r.last_verified_change_utc || r.observed_utc);
+        const evUrl = getEvidenceUrl(r.canonical_key);
+        return '<li class="obs-item">' +
+          '<div class="obs-meta">' +
+            '<span class="mono-muted">' + esc(ts) + '</span>' +
+            '<span class="pill ' + (r.changed ? 'pill-info' : 'pill-neutral') + '">' + (r.changed ? 'Hash Changed' : 'Tracked') + '</span>' +
+            (r.has_vault_copy ? '<span class="pill pill-vault">Vault Backed</span>' : '') +
+          '</div>' +
+          '<div class="obs-title">' + esc(r.vendor) + ' — ' + esc(docLabel) + '</div>' +
+          '<p class="obs-desc">' +
+            'Digest <code>' + esc(r.sha256_short || (r.sha256 ? r.sha256.slice(0, 12) : 'null')) + '</code> · ' +
+            '<a href="' + evUrl + '" target="_blank" rel="noopener">Open Evidence Pack &rarr;</a>' +
+          '</p>' +
+        '</li>';
+      }).join('');
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const docClass = document.getElementById('classFilter').value;
+      const outcome = document.getElementById('outcomeFilter').value;
+      const anomalyOnly = document.getElementById('anomalyOnly').checked;
+
+      const filtered = allRows.filter((r) => {
+        if (docClass && r.doc_class !== docClass) return false;
+        if (outcome && r.fetch_outcome !== outcome) return false;
+        if (anomalyOnly && !(r.changed || r.has_anomaly)) return false;
+        if (q) {
+          const hay = [r.vendor, r.scope, r.canonical_key, r.doc_class, r.sha256, r.snapshot_ref, r.source_url].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('rowCountLabel').textContent = filtered.length + ' of ' + allRows.length + ' sources';
+      const tbody = document.getElementById('ledgerBody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:#64748b;">No sources match the selected filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => {
+        const docLabel = DOC_CLASS_LABELS[r.doc_class] || r.doc_class || 'Document';
+        const evidenceUrl = getEvidenceUrl(r.canonical_key);
+        const vaultPill = r.has_vault_copy
+          ? '<span class="pill pill-vault" title="Raw HTTP 200 artifact archived in strictly private NDA-only vault">Vault Archived (Private)</span>'
+          : (r.fetch_outcome === 'verified'
+              ? '<span class="pill pill-neutral" title="Raw artifact queued for next daily vault attestation">Vault Queued</span>'
+              : '<span class="pill pill-neutral" title="Only HTTP 200 responses are archived in the private vault">No HTTP 200 Copy</span>');
+        const tsaPill = r.tsa_verified
+          ? '<span class="pill pill-tsa" title="Independent RFC 3161 TSA signed proof archived">RFC 3161 · ' + esc(r.tsa_provider || 'TSA') + '</span>'
+          : '<span class="pill pill-neutral">TSA Pending</span>';
+        const hashLine = r.sha256
+          ? '<div class="mono" title="' + esc(r.sha256) + '">sha256: ' + esc(r.sha256_short || r.sha256.slice(0, 12)) + '&hellip;</div>'
+          : '<div class="mono-muted">sha256: null (not verified)</div>';
+        const chainLine = '<div class="mono-muted" title="' + esc(r.row_hash || '') + '">chain: ' + esc(r.row_hash_short || '—') + ' · ' + esc(r.snapshot_ref || '') + '</div>';
+        const sizeLine = '<div class="mono-muted">size: ' + fmtBytes(r.content_length_bytes) + (r.content_type ? ' · ' + esc(r.content_type) : '') + '</div>';
+
+        return '<tr>' +
+          '<td>' +
+            '<div class="vendor-name">' + esc(r.vendor) + ' <span class="pill pill-neutral">' + esc(docLabel) + '</span></div>' +
+            '<div class="scope-name">' + esc(r.scope) + '</div>' +
+            '<div class="url-line"><a href="' + esc(r.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.source_url) + '</a></div>' +
+          '</td>' +
+          '<td>' + renderSignalPills(r) + '</td>' +
+          '<td>' + hashLine + chainLine + sizeLine + '</td>' +
+          '<td><div>' + vaultPill + '</div><div>' + tsaPill + '</div>' +
+            (r.tsa_gen_time_utc ? '<div class="mono-muted">' + fmtUtc(r.tsa_gen_time_utc) + '</div>' : '') +
+          '</td>' +
+          '<td>' +
+            '<div class="mono">' + fmtUtc(r.observed_utc) + '</div>' +
+            '<div class="mono-muted">Last change: ' + fmtUtc(r.last_verified_change_utc) + '</div>' +
+          '</td>' +
+          '<td><div class="actions-col">' +
+            '<a class="btn btn-primary" href="' + evidenceUrl + '" target="_blank" rel="noopener">Evidence Pack (JSON)</a>' +
+            '<button type="button" class="btn btn-accent-soft" data-badge="' + esc(r.canonical_key) + '">Embed SVG Badge</button>' +
+            '<button type="button" class="btn" data-inspect="' + esc(r.canonical_key) + '">Inspect &amp; Copy Proof</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openInspectModal(key) {
+      const r = allRows.find((x) => x.canonical_key === key);
+      if (!r) return;
+      const modal = document.getElementById('detailModal');
+      document.getElementById('modalTitle').textContent = r.vendor + ' — ' + r.scope;
+      const evidenceUrl = getEvidenceUrl(r.canonical_key);
+      const opensslCmd = 'openssl ts -verify -digest ' + (r.row_hash || '<row_hash>') + ' -in response.tsr -CAfile cacert.pem';
+      const redirects = Array.isArray(r.redirect_chain) && r.redirect_chain.length
+        ? r.redirect_chain.map((h) => h.status + ': ' + h.from + ' -> ' + h.to).join('\n')
+        : 'None (direct response)';
+      document.getElementById('modalBody').innerHTML =
+        '<dl class="kv-list">' +
+          '<dt>Canonical Key</dt><dd class="mono">' + esc(r.canonical_key) + '</dd>' +
+          '<dt>Snapshot Ref</dt><dd class="mono">' + esc(r.snapshot_ref) + '</dd>' +
+          '<dt>Source URL</dt><dd><a href="' + esc(r.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.source_url) + '</a></dd>' +
+          '<dt>Final URL</dt><dd>' + esc(r.final_url || r.source_url) + '</dd>' +
+          '<dt>Normalized SHA-256</dt><dd class="mono">' + esc(r.sha256 || 'null') + '</dd>' +
+          '<dt>Chain Row Hash</dt><dd class="mono">' + esc(r.row_hash || '—') + '</dd>' +
+          '<dt>Previous Row Hash</dt><dd class="mono">' + esc(r.prev_hash || '—') + '</dd>' +
+          '<dt>Private Vault</dt><dd>' + (r.has_vault_copy ? 'Archived in private non-public vault (NDA-only hash verification)' : 'Pending next verified HTTP 200 vault run') + '</dd>' +
+          '<dt>RFC 3161 TSA</dt><dd>' + (r.tsa_verified ? 'Verified via ' + esc(r.tsa_provider) + ' at ' + fmtUtc(r.tsa_gen_time_utc) : 'Pending next TSA run') + '</dd>' +
+        '</dl>' +
+        '<div class="code-head"><span>Permanent Evidence Pack URL (Digest-Only JSON)</span><button type="button" class="btn btn-copy" id="mCopyEvUrl">Copy URL</button></div>' +
+        '<div class="code-box">' + esc(evidenceUrl) + '</div>' +
+        '<div class="code-head"><span>Redirect Chain</span></div>' +
+        '<div class="code-box">' + esc(redirects) + '</div>' +
+        '<div class="code-head"><span>Offline RFC 3161 Verification Command</span><button type="button" class="btn btn-copy" id="mCopyOpenssl">Copy Command</button></div>' +
+        '<div class="code-box">' + esc(opensslCmd) + '</div>' +
+        '<p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">' +
+          '<a class="btn btn-primary" href="' + evidenceUrl + '" target="_blank" rel="noopener">Open Full JSON Evidence Pack</a>' +
+          '<button type="button" class="btn btn-accent-soft" id="mOpenBadge">Get Embeddable SVG Badge</button>' +
+          (r.sha256 ? '<button type="button" class="btn btn-copy" id="mCopySha">Copy SHA-256</button>' : '') +
+        '</p>';
+      document.getElementById('mCopyEvUrl').onclick = function () { copyText(evidenceUrl, this); };
+      document.getElementById('mCopyOpenssl').onclick = function () { copyText(opensslCmd, this); };
+      document.getElementById('mOpenBadge').onclick = () => openBadgeModal(r.canonical_key);
+      if (r.sha256) {
+        document.getElementById('mCopySha').onclick = function () { copyText(r.sha256, this); };
+      }
+      modal.showModal();
+    }
+
+    function openBadgeModal(key) {
+      const r = allRows.find((x) => x.canonical_key === key);
+      if (!r) return;
+      const modal = document.getElementById('detailModal');
+      document.getElementById('modalTitle').textContent = 'Embed Verification Badge — ' + r.vendor + ' (' + r.scope + ')';
+      const badgeUrl = getBadgeUrl(r.canonical_key);
+      const evidenceUrl = getEvidenceUrl(r.canonical_key);
+      const vendorLabel = r.vendor + ' ' + r.scope;
+      const htmlSnippet = getBadgeHtml(r.canonical_key, vendorLabel);
+      const mdSnippet = getBadgeMd(r.canonical_key, vendorLabel);
+
+      document.getElementById('modalBody').innerHTML =
+        '<p style="margin-top:0;color:#475569;">Live SVG preview (updates automatically after each daily attestation and links directly to the JSON Evidence Pack):</p>' +
+        '<div class="badge-stage">' +
+          '<img src="' + badgeUrl + '" alt="Verification badge preview" style="height:24px;" />' +
+          '<a class="btn" href="' + evidenceUrl + '" target="_blank" rel="noopener">Open Evidence Pack</a>' +
+        '</div>' +
+        '<div class="code-head"><span>HTML Embed (Trust Centers / Procurement Portals)</span><button type="button" class="btn btn-copy" id="mCopyHtml">Copy HTML</button></div>' +
+        '<div class="code-box">' + esc(htmlSnippet) + '</div>' +
+        '<div class="code-head"><span>Markdown Embed (GitHub / Notion / Audit Docs)</span><button type="button" class="btn btn-copy" id="mCopyMd">Copy Markdown</button></div>' +
+        '<div class="code-box">' + esc(mdSnippet) + '</div>' +
+        '<div class="code-head"><span>Direct SVG Badge URL</span><button type="button" class="btn btn-copy" id="mCopyBadgeUrl">Copy SVG URL</button></div>' +
+        '<div class="code-box">' + esc(badgeUrl) + '</div>' +
+        '<p style="font-size:12px;color:#64748b;margin-bottom:0;">Badges serve strictly digest-only verification status and set zero cookies.</p>';
+      document.getElementById('mCopyHtml').onclick = function () { copyText(htmlSnippet, this); };
+      document.getElementById('mCopyMd').onclick = function () { copyText(mdSnippet, this); };
+      document.getElementById('mCopyBadgeUrl').onclick = function () { copyText(badgeUrl, this); };
+      modal.showModal();
+    }
+
+    async function loadLedger() {
+      try {
+        const res = await fetch(LEDGER_CONFIG.feedEndpoint, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allRows = Array.isArray(data.rows) ? data.rows : [];
+        document.getElementById('metaGenerated').textContent = fmtUtc(data.generated_utc);
+        document.getElementById('kpiTotal').textContent = data.count ?? allRows.length;
+        document.getElementById('kpiVerified').textContent = data.verified_count ?? 0;
+        document.getElementById('kpiBlockedSub').textContent = (data.blocked_count ?? 0) + ' WAF-blocked (transparently logged)';
+        document.getElementById('kpiVault').textContent = data.vault_backed_count ?? 0;
+        document.getElementById('kpiTsa').textContent = data.tsa_verified_count ?? 0;
+        const anom = (data.anomaly_count ?? 0) || (data.changed_count ?? 0);
+        document.getElementById('kpiAnomalies').textContent = anom;
+        document.getElementById('kpiChangedSub').textContent = (data.changed_count ?? 0) + ' hash changes · ' + (data.anomaly_count ?? 0) + ' anomaly flags';
+        renderTable();
+        renderLiveChanges();
+        const sel = document.getElementById('previewSourceSelect');
+        if (allRows.length) {
+          sel.innerHTML = allRows.map((r) =>
+            '<option value="' + esc(r.canonical_key) + '">' + esc(r.vendor + ' — ' + r.scope + ' (' + r.canonical_key + ')') + '</option>'
+          ).join('');
+          const preferred = allRows.find((r) => r.canonical_key === 'xai:tos') || allRows.find((r) => r.fetch_outcome === 'verified') || allRows[0];
+          sel.value = preferred.canonical_key;
+          renderAuditPreview(preferred.canonical_key);
+        }
+      } catch (err) {
+        document.getElementById('ledgerBody').innerHTML =
+          '<tr><td colspan="6" style="text-align:center;padding:28px;color:#991b1b;">Unable to load live ledger feed (' + esc(err.message) + '). Please try again shortly.</td></tr>';
+      }
+    }
+
+    // Privacy-friendly, zero-cookie, zero-PII pageview beacon
+    function sendPrivacyBeacon() {
+      if (!LEDGER_CONFIG.enablePrivacyBeacon) return;
+      try {
+        const payload = JSON.stringify({
+          site_code: LEDGER_CONFIG.siteCode,
+          event_type: 'pageview',
+          target_key: (location.pathname || '/').split('?')[0].split('#')[0],
+          referrer: document.referrer || ''
+        });
+        fetch(LEDGER_CONFIG.beaconEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // Event wiring
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('classFilter').addEventListener('change', renderTable);
+    document.getElementById('outcomeFilter').addEventListener('change', renderTable);
+    document.getElementById('anomalyOnly').addEventListener('change', renderTable);
+    document.getElementById('previewSourceSelect').addEventListener('change', (e) => renderAuditPreview(e.target.value));
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('detailModal').close());
+
+    document.getElementById('ledgerBody').addEventListener('click', (e) => {
+      const inspectBtn = e.target.closest('[data-inspect]');
+      if (inspectBtn) return openInspectModal(inspectBtn.getAttribute('data-inspect'));
+      const badgeBtn = e.target.closest('[data-badge]');
+      if (badgeBtn) return openBadgeModal(badgeBtn.getAttribute('data-badge'));
+    });
+
+    document.getElementById('subscribeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('subMsg');
+      const btn = document.getElementById('subBtn');
+      msg.className = 'form-msg';
+      btn.disabled = true;
+      try {
+        const res = await fetch(LEDGER_CONFIG.subscribeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            site_code: LEDGER_CONFIG.siteCode,
+            email: document.getElementById('subEmail').value.trim(),
+            cadence: document.getElementById('subCadence').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Subscription failed');
+        msg.textContent = data.status === 'already_confirmed'
+          ? 'This email address is already confirmed for the weekly digest.'
+          : 'Confirmation link sent. Please check your inbox to complete double opt-in.';
+        msg.className = 'form-msg ok';
+        document.getElementById('subscribeForm').reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-msg err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('fbMsg');
+      const btn = document.getElementById('fbBtn');
+      msg.className = 'form-msg';
+      btn.disabled = true;
+      try {
+        const res = await fetch(LEDGER_CONFIG.feedbackEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: document.getElementById('fbTopic').value,
+            email: document.getElementById('fbEmail').value.trim(),
+            message: document.getElementById('fbMessage').value.trim()
+          })
+        });
+        if (!res.ok) throw new Error('Submission failed (HTTP ' + res.status + ')');
+        msg.textContent = 'Thank you — your submission has been received.';
+        msg.className = 'form-msg ok';
+        document.getElementById('feedbackForm').reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-msg err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    renderNotableObservations();
+    renderAuditPreview('xai:tos');
+    loadLedger();
+    sendPrivacyBeacon();
+  </script>
+  <script>document.getElementById('copyrightYear').textContent=Math.max(2026,new Date().getUTCFullYear());</script>
+</body>
+</html>
